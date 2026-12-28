@@ -39,7 +39,6 @@
 #include "libls/ls_algo.h"
 #include "libls/ls_panic.h"
 #include "libls/ls_xallocf.h"
-#include "libls/ls_lua_compat.h"
 #include "libls/ls_lua_madness.h"
 
 #include "libwidechar/libwidechar.h"

@@ -20,7 +20,6 @@
 #pragma once
 
 #include <stddef.h>
-#include <stdbool.h>
 #include <fcntl.h>
 #include <unistd.h>
 #include <errno.h>

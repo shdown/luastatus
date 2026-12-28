@@ -21,7 +21,6 @@
 
 #include <lua.h>
 
-struct Zoo;
 typedef struct Zoo Zoo;
 
 Zoo *zoo_new(void);

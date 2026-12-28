@@ -21,10 +21,7 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-#include <stdint.h>
 #include <inttypes.h>
-#include <limits.h>
-#include <string.h>
 #include <stdbool.h>
 #include <glib/gtypes.h>
 #include <lua.h>
