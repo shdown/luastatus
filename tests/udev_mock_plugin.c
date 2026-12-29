@@ -233,7 +233,7 @@ static void run(LuastatusPluginData *pd, LuastatusPluginRunFuncs funcs)
     }
 
 error:
-    close(ctl_fd);
+    ls_close(ctl_fd);
 }
 
 LuastatusPluginIface luastatus_plugin_iface_v1 = {
