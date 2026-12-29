@@ -43,7 +43,11 @@ widget = x.widget{
     end,
     event = my_event_func,
 }
-widget.plugin = ('$PT_BUILD_DIR/plugins/{}/plugin-{}.so'):gsub('{}', widget.plugin)
+
+widget.plugin = '$PT_BUILD_DIR/tests/plugin-udev-mock.so'
+widget.opts = widget.opts or {}
+widget.opts.ctl_fifo_path = ''
+
 assert(widget.event == my_event_func)
 __EOF__
     pt_spawn_luastatus
