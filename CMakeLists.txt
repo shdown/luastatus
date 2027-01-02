@@ -9,6 +9,8 @@ set (CMAKE_C_STANDARD 99)
 
 set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wall -Wextra")
 
+add_definitions (-D_FILE_OFFSET_BITS=64)
+
 #------------------------------------------------------------------------------
 
 option (WITH_UBSAN "build with UBSAN (undefined behavior sanitizer)" OFF)

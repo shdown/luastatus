@@ -17,6 +17,10 @@
  * along with luastatus.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#if _FILE_OFFSET_BITS != 64
+#error "Please define _FILE_OFFSET_BITS to 64."
+#endif
+
 #include <errno.h>
 #include <glob.h>
 #include <stdbool.h>

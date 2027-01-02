@@ -17,7 +17,9 @@
  * along with luastatus.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#define _FILE_OFFSET_BITS 64
+#if _FILE_OFFSET_BITS != 64
+#error "Please define _FILE_OFFSET_BITS to 64."
+#endif
 
 #include "procalive_lfuncs.h"
 #include <lua.h>
