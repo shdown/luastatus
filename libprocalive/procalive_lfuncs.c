@@ -17,6 +17,8 @@
  * along with luastatus.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+#define _FILE_OFFSET_BITS 64
+
 #include "procalive_lfuncs.h"
 #include <lua.h>
 #include <lauxlib.h>
@@ -86,13 +88,22 @@ int procalive_lfunc_access(lua_State *L)
     return 2;
 }
 
+static inline bool optflag(lua_State *L, int arg)
+{
+    return !lua_isnone(L, arg) && lua_toboolean(L, arg);
+}
+
 int procalive_lfunc_stat(lua_State *L)
 {
     const char *path = luaL_checkstring(L, 1);
+    bool nofollow = optflag(L, 2);
+
+    int (*stat_fptr)(const char *path, struct stat *dst) =
+        nofollow ? lstat : stat;
 
     struct stat sb;
     int rc;
-    while ((rc = stat(path, &sb)) < 0 && errno == EINTR) {
+    while ((rc = stat_fptr(path, &sb)) < 0 && errno == EINTR) {
         // do nothing
     }
 
@@ -179,7 +190,7 @@ int procalive_lfunc_glob(lua_State *L)
     const char *pattern = luaL_checkstring(L, 1);
 
     glob_t g = {0};
-    int glob_rc = glob(pattern, GLOB_MARK | GLOB_NOSORT, NULL, &g);
+    int glob_rc = glob(pattern, GLOB_MARK, NULL, &g);
 
     int err_num;
     int res;

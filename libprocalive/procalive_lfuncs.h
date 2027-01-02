@@ -27,8 +27,9 @@
 //     occurs, returns 'false, err_msg'.
 int procalive_lfunc_access(lua_State *L);
 
-// Lua function stat(path):
-//     Tries to get the type of the file at the given path. On success returns either of:
+// Lua function stat(path[, nofollow]):
+//     Tries to get the type of the file at the given path. If 'nofollow' (defaults
+//     to false) is true, does not follow symlinks. On success, returns either of:
 //     * "regular",
 //     * "dir" (directory),
 //     * "chardev" (character device),
@@ -50,7 +51,7 @@ int procalive_lfunc_stat(lua_State *L);
 //     directories have trailing slash appended to their name.
 //
 //     Returns 'arr, nil' on success, where 'arr' is an array of strings; these are
-//     existing file names that matched the given pattern. The order is arbitrary.
+//     existing file names that matched the given pattern. The order is alphabetical.
 //
 //     On failure, returns 'nil, err_msg'.
 int procalive_lfunc_glob(lua_State *L);

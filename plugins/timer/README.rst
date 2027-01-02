@@ -67,9 +67,10 @@ to watch the state of some process(es):
   If it does exist, returns ``true, nil``. If it does not, returns
   ``false, nil``. If an error occurs, returns ``false, err_msg``.
 
-* ``file_type, err_msg = luastatus.plugin.stat(path)``
+* ``file_type, err_msg = luastatus.plugin.stat(path[, nofollow])``
 
-  Tries to get the type of the file at the given path. On success returns
+  Tries to get the type of the file at the given path. If 'nofollow' (defaults
+  to false) is true, does not follow symlinks. On success returns
   either of: ``"regular"``, ``"dir"`` (directory), ``"chardev"`` (character device),
   ``"blockdev"`` (block device), ``"fifo"``, ``"symlink"``, ``"socket"``, ``"other"``.
   On failure returns ``nil, err_msg``.
@@ -86,7 +87,7 @@ to watch the state of some process(es):
   in output, directories have trailing slash appended to their name.
 
   Returns ``arr, nil`` on success, where ``arr`` is an array of strings; these
-  are existing file names that matched the given pattern. The order is arbitrary.
+  are existing file names that matched the given pattern. The order is alphabetical.
   On failure, returns ``nil, err_msg``.
 
 * ``is_alive = is_process_alive(pid)``

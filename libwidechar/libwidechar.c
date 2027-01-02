@@ -218,14 +218,7 @@ static inline uint64_t nonneg_double_to_u64(double d)
 
 static inline size_t nonneg_double_to_size_t(double d)
 {
-    static const double LIMIT =
-#if SIZE_MAX > UINT32_MAX
-        9223372036854775808.0 // 2^63
-#else
-        SIZE_MAX
-#endif
-    ;
-    if (d > LIMIT) {
+    if (d > (SIZE_MAX > UINT32_MAX ? 9223372036854775808.0 : UINT32_MAX)) {
         return -1;
     }
     return d;
